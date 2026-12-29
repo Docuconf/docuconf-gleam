@@ -8,7 +8,7 @@
 #
 # VENDOR holds one checkout per package, named after the package (`stdlib`
 # is accepted for gleam_stdlib). For the SDK, clone:
-#   git clone --depth 1 --branch v1.0.5 https://github.com/gleam-lang/stdlib $VENDOR/gleam_stdlib
+#   git clone --depth 1 --branch v1.3.2 https://github.com/gleam-lang/stdlib $VENDOR/gleam_stdlib
 #   git clone --depth 1 --branch v1.2.0 https://github.com/lpil/envoy $VENDOR/envoy
 #   git clone --depth 1 --branch v1.11.0 https://github.com/lpil/gleeunit $VENDOR/gleeunit
 #
