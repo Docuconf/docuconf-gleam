@@ -3766,12 +3766,12 @@ fn write_log(message: String, options: Options, isolated: Bool) -> Nil {
 // The longest prefix of `s` of at most `max` bytes in UTF-8 that does not
 // split a character.
 fn truncate_bytes(s: String, max: Int) -> String {
-  case string.byte_size(s) <= max {
+  case utf8_size(s) <= max {
     True -> s
     False ->
       string.to_utf_codepoints(s)
       |> list.fold_until(#([], 0), fn(acc, c) {
-        let size = string.byte_size(string.from_utf_codepoints([c]))
+        let size = utf8_size(string.from_utf_codepoints([c]))
         case acc.1 + size > max {
           True -> list.Stop(acc)
           False -> list.Continue(#([c, ..acc.0], acc.1 + size))
@@ -3779,6 +3779,10 @@ fn truncate_bytes(s: String, max: Int) -> String {
       })
       |> fn(acc) { string.from_utf_codepoints(list.reverse(acc.0)) }
   }
+}
+
+fn utf8_size(s: String) -> Int {
+  bit_array.byte_size(bit_array.from_string(s))
 }
 
 // ---- declaration checks -----------------------------------------------------
