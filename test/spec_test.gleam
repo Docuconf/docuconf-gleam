@@ -7,6 +7,7 @@ import docuconf/contract_first
 import docuconf/duration
 import docuconf/json
 import envoy
+import gleam/bit_array
 import gleam/dict
 import gleam/list
 import gleam/option.{None, Some}
@@ -446,6 +447,7 @@ pub fn termination_log_is_cut_by_bytes_test() {
       opts([#("NAME", value)]) |> docuconf.with_termination_log(log),
     )
   let assert Ok(written) = support.read_file(log)
-  let assert True = string.byte_size(written) <= 4000
-  let assert True = string.byte_size(written) > 3990
+  let size = bit_array.byte_size(bit_array.from_string(written))
+  let assert True = size <= 4000
+  let assert True = size > 3990
 }
